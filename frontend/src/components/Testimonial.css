@@ -1,0 +1,16 @@
+/* Fix pagination dots */
+.testimonial-swiper .swiper-pagination {
+  position: relative;
+  margin-top: 20px;
+}
+
+.swiper-pagination-bullet {
+  background-color: #045366;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #35AC81;
+  opacity: 1;
+}
