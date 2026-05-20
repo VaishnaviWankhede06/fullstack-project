@@ -1,6 +1,6 @@
 import React from 'react'
 import CourseDetails from './CourseDetails'
-import CourseBySlug from './CourseBySlug'
+import CourseByCategory from './CourseByCategory'
 import Navbar from './Navbar'
 import FooterSection from './FooterSection'
 
@@ -10,8 +10,8 @@ const CoursePage = () => {
     <div>
         <Navbar/>
         <div className='h-10'></div>
-        <CourseDetails/>
-       <CourseBySlug/>
+        {/* <CourseDetails/> */}
+       <CourseByCategory/>
        <FooterSection/>
     </div>
   )

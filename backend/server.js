@@ -2,6 +2,7 @@ const express = require("express");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const cors = require('cors');
+
 const path = require("path");
 dotenv.config();
 connectDB();
@@ -12,9 +13,11 @@ require('./config/passport');
 const app = express();
 app.use(express.json());
 app.use(cors());
-
+// app.use("/uploads", express.static("uploads"));
 app.use("/api/features", require("./routes/featureRoutes"));
 app.use("/api/courses", require("./routes/courseRoutes"));
+app.use("/api/categories", require("./routes/categoryRoutes"));
+app.use("/api/subjects", require("./routes/subjectRoutes"));
 app.use("/api/inquiries", require("./routes/inquiryRoutes"));
 app.use("/api/testimonials", require('./routes/testimonialRoutes'));
 app.use("/api/gallery", require('./routes/galleryRoutes'));

@@ -22,7 +22,7 @@ const TestimonialCard = ({ name, quote, photo }) => (
     data-aos="zoom-in"
   >
     <img
-      src={photo}
+       src={`http://localhost:5000/${photo}`}
       alt={name}
       className="w-20 h-20 object-cover rounded-full mx-auto mb-4 border-2 border-[#35AC81] hover:scale-110 transition-transform duration-300"
     />

@@ -12,27 +12,70 @@ exports.getFeatures = async(req , res) =>{
 
 
 //create features
-exports.createFeatures = async (req, res)=>{
-    try{
-        const newFeature = new Feature( req.body);
-        const saved = await newFeature.save();
-        res.status(200).json(saved);
-    }catch(error){
-        res.status(400).json({ message: "Invalid data", error })
-    }
+exports.createFeatures = async (req, res) => {
+  try {
+     
+    console.log("BODY =>", req.body);
+    console.log("FILE =>", req.file);
+
+    const newFeature = new Feature({
+      title: req.body.title,
+      description: req.body.description,
+
+      // image path save in DB
+      image: req.file
+        ? `/uploads/features/${req.file.filename}`
+        : "",
+    });
+
+    const saved = await newFeature.save();
+
+    res.status(201).json(saved);
+
+  } catch (error) {
+    res.status(400).json({
+      message: "Invalid data",
+      error,
+    });
+  }
 };
 
 //update features
-exports.updateFeature = async (req , res) =>{
-        try{
-            const updated = await Feature.findByIdAndUpdate(req.params.id,req.body,{
-            new:true
-        });
-        if(!updated) return res.status(400).json({message: "Feature not found" });
-        res.status(201).json(updated);
-        } catch(error){
-             res.status(500).json({ message: "Server error", error });
-        }
+exports.updateFeature = async (req, res) => {
+  try {
+
+    const updateData = {
+      title: req.body.title,
+      description: req.body.description,
+    };
+
+    // agar new image upload hui hai
+    if (req.file) {
+      updateData.image = `/uploads/features/${req.file.filename}`;
+    }
+
+    const updated = await Feature.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true }
+    );
+
+    if (!updated) {
+      return res.status(404).json({
+        message: "Feature not found",
+      });
+    }
+
+    res.status(200).json(updated);
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: "Server error",
+      error,
+    });
+
+  }
 };
 
 //delete feature 

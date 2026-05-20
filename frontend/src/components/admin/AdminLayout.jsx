@@ -196,8 +196,8 @@ const AdminLayout = () => {
   const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // manually opened or closed
-  const [isHovered, setIsHovered] = useState(false); // hover effect
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false); 
+  const [isHovered, setIsHovered] = useState(false); 
 
   const handleLogout = () => {
     setIsLoggingOut(true);
@@ -220,9 +220,13 @@ const AdminLayout = () => {
   const navItems = [
     { to: "/admin/dashboard", icon: <Home size={18} />, label: "Dashboard" },
     { to: "/admin/courses", icon: <BookOpen size={18} />, label: "Courses" },
+    { to: "/admin/categories", icon: <BookOpen size={18} />, label: "Category" },
+     { to: "/admin/subjects", icon: <BookOpen size={18} />, label: "Subjects" },
     { to: "/admin/admissions", icon: <Users size={18} />, label: "Admissions" },
     { to: "/admin/inquiries", icon: <Inbox size={18} />, label: "Inquiries" },
     { to: "/admin/gallery", icon: <Image size={18} />, label: "Gallery" },
+    { to: "/admin/testimonial", icon: <Image size={18} />, label: "Testimonnial" },
+     { to: "/admin/features", icon: <Image size={18} />, label: "Features" },
     { to: "/admin/about", icon: <User size={18} />, label: "About Us" },
     { to: "/admin/upload-notes", icon: <Notebook size={18} />, label: "Notes" },
     { to: "/admin/exam-form", icon: <CheckCircle size={18} />, label: "Exam Form" },

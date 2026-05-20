@@ -41,6 +41,9 @@ import AdminAddNotice from './components/admin/AdminAddNotice';
 import StudentExamForm from './components/Student/StudentExamForm';
 import AdminExamForms from './components/admin/AdminExamForms';
 import GoogleAuthSuccess from './components/GoogleAuthSuccess';
+import AdminCategory from './components/admin/AdminCatgeory';
+import SubjectManager from './components/admin/SubjectManager';
+
 // import CourseBySlug from './components/CourseBySlug';
 function App() {
   
@@ -59,7 +62,7 @@ function App() {
     <Route path='/register' element={<Register />} />
      <Route path='/register-admin' element={<RegisterAdmin />} />
     <Route path='/all-courses' element={<AllCourses />} />
-    <Route path='courses/:slug' element={<CoursePage/>}/>
+    <Route path='courses/:categoryId' element={<CoursePage/>}/>
     <Route path="/google-auth-success" element={<GoogleAuthSuccess />} />
     
    
@@ -76,8 +79,12 @@ function App() {
     >
       <Route path="dashboard" element={<AdminDashboard />} />
       <Route path='courses' element={<AdminCourseManager/>}/>
+      <Route path='categories' element={<AdminCategory/>}/>
+       <Route path='subjects' element={<SubjectManager/>}/>
       <Route path="inquiries" element={<AdminInquiries />} />
       <Route path="gallery" element={<AdminGallery />} />
+      <Route path="testimonial" element={<AdminTestimonials />} />
+       <Route path="features" element={<AdminFeatures />} />
       <Route path="about" element={<AdminAbout />} />
       <Route path="settings" element={<AdminSettings />} />
       <Route path="logout" element={<Logout />} />

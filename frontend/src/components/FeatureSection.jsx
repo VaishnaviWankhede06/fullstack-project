@@ -5,6 +5,7 @@ import "aos/dist/aos.css";
 
 const API_URL = "http://localhost:5000/api/features";
 // const API_URL = "http://192.168.1.12:5000/api/features";
+const IMAGE_URL = "http://localhost:5000";
 
 const getFeatures = async () => {
   const res = await axios.get(API_URL);
@@ -17,7 +18,7 @@ const FeatureCard = ({ image, title, description }) => (
     data-aos="fade-up"
   >
     <img
-      src={image}
+      src={`${IMAGE_URL}${image}`}
       className="w-24 h-24 mx-auto object-contain transition-transform duration-300 hover:scale-110"
       alt={title}
     />

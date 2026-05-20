@@ -32,7 +32,7 @@ const AllCourses = () => {
     );
 
   const filteredCourses = courses.filter((course) =>
-    [course.title, course.slug, course.category]
+    [course.title, course.slug, course.category?.name]
       .join(" ")
       .toLowerCase()
       .includes(searchQuery.toLowerCase())
@@ -59,7 +59,7 @@ const AllCourses = () => {
                 className="bg-white rounded-xl shadow-md border border-[#D9D9D9] p-4 hover:shadow-lg transition-all duration-300"
               >
                 <img
-                  src={course.image}
+                    src={`http://localhost:5000/${course.image}`}
                   alt={course.title}
                   className="w-full h-48 object-cover rounded-lg mb-3 border border-[#E6EBF1]"
                 />
@@ -83,7 +83,7 @@ const AllCourses = () => {
                 </p>
                 <ul className="mt-2 text-sm list-disc list-inside text-[#555555]">
                   {course.subjects.map((subject, i) => (
-                    <li key={i}>{subject}</li>
+                    <li key={i}>{subject.name}</li>
                   ))}
                 </ul>
               </div>

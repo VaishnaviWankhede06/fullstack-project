@@ -9,16 +9,50 @@ exports.getAllTestimonials = async (req , res) => {
     }
 };
 
-exports.createTestimonial = async(req , res) =>{
-    try{
-        const newdata = new Testimonial(req.body);
-        const saved = newdata.save();
-        res.status(201).json(saved);
-    } catch(error){
-        res.status(500).json({message: "Error saving testimonial", error})
-    }
-}
+// exports.createTestimonial = async(req , res) =>{
+//     try{
+//           console.log(req.body);
+//         console.log(req.file);
+//         const newdata = new Testimonial(
+//             {
+//       name: req.body.name,
+//       quote: req.body.quote,
 
+//       photo: req.file
+//         ? `/uploads/gallery/${req.file.filename}`
+//         : "",
+//     }
+//         );
+//         const saved = await newdata.save();
+//         res.status(201).json(saved);
+//     } catch(error){
+//         res.status(500).json({message: "Error saving testimonial", error})
+//     }
+// }
+
+
+exports.createTestimonial = async (req, res) => {
+  try {
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
+
+    const newdata = new Testimonial({
+      name: req.body.name,
+      quote: req.body.quote,
+      photo: req.file ? `/uploads/gallery/${req.file.filename}` : "",
+    });
+
+    const saved = await newdata.save();
+    res.status(201).json(saved);
+
+  } catch (error) {
+    console.log("ERROR:", error);
+    res.status(500).json({
+      message: "Error saving testimonial",
+      error: error.message,
+    });
+  }
+};
 exports.deleteTestimonial = async(req , res) =>{
     try{
         const deleted = await Testimonial.findByIdAndDelete(req.params.id);

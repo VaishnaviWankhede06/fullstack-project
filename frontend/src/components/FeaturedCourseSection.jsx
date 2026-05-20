@@ -32,7 +32,7 @@ return(
   >
     <div className="relative">
       <img
-        src={image}
+          src={`http://localhost:5000/${image}`}
         alt={title}
         className="w-full h-40 object-cover transition-transform duration-300 hover:scale-105"
       />
